@@ -6,19 +6,25 @@ TheAudioDB metadata provider extension for [LisekMovie](https://github.com/Lisek
 |---|---|
 | Provider key | `audiodb` |
 | Covers | Music (artists, albums) |
-| Status | Skeleton — registered, returns no results yet |
-| API key | Optional — without one the public test key `2` is used |
-| Fix match ids | `audiodb:` ids are reserved for artists/albums |
+| Status | Skeleton: registered, returns no results |
+| API key | Optional: without one the public test key is used |
+| Fix match ids | `audiodb:` ids are reserved for artists and albums |
 
 ## What it does
 
-Registered skeleton for the coming audio libraries. Film and series questions return nothing without any request.
+Nothing yet: `lisek-plugin-api` has no music item kinds. Film and series questions are answered with nothing and without any request.
 
-**TODO:** artist and album search, lookup and artwork once `lisek-plugin-api` has audio item kinds.
+Extra data for later (`item_external_metadata`): none.
+
+What every plugin can and cannot do: [docs/WTYCZKI_STAN.md](docs/WTYCZKI_STAN.md) (Polish).
+
+## Terms of the source
+
+30 requests a minute with a free key (not verified with the official documentation).
 
 ## How it plugs in
 
-The crate implements `lisek_plugin_api::MetadataProvider` and is compiled into `lisek-server` as a Cargo path dependency — there is no runtime plugin loading. Clone it **next to** `LisekMovie-app`:
+The crate implements `lisek_plugin_api::MetadataProvider` and is compiled into `lisek-server` as a Cargo path dependency; there is no runtime plugin loading. Clone it **next to** `LisekMovie-app`:
 
 ```
 LisekMovie/
@@ -27,16 +33,18 @@ LisekMovie/
   ...
 ```
 
-The server lists the provider under **Admin → Plugins** (disabled by default). Turn it on, add the key if it needs one, and set its priority — globally, or per library (for example AniList or aniDB first in an anime library). `install-linux.sh` and `update-linux.sh` clone and update it with the other modules.
+The server lists the provider under **Admin → Plugins**. Turn it on, add the key if it needs one, test the connection, and set its priority, globally or per library. A plugin that is off makes no requests.
 
 ## Development
 
 ```bash
+cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
+cargo deny check licenses sources bans
 ```
 
-Tests run against a local `wiremock` server; nothing calls the real service.
+Tests run against a local mock server; nothing calls the real service.
 
 ## License
 
